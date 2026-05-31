@@ -1,0 +1,19 @@
+name: "CI"
+
+on:
+  push:
+    branches:
+      - "*"
+
+jobs:
+  test:
+    runs-on: self-hosted
+    steps:
+      - name: "Check out the repository"
+        uses: https://data.forgejo.org/actions/checkout@v4
+
+      - name: "List the files"
+        run: ls -lah
+
+      - name: "Get the OS version"
+        run: cat /etc/os-release
