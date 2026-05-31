@@ -9,7 +9,7 @@ clean:
 	rm -rf build
 
 test: all
-	qemu-system-i386 -hda $(BUILD_DIR)/boot.bin
+	qemu-system-i386 -drive format=raw,file=$(BUILD_DIR)/boot.bin
 
 $(BUILD_DIR)/boot.bin: $(SRC_DIR)/boot.asm
 	mkdir -p $(@D)
