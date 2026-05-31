@@ -2,14 +2,13 @@
 
 ; Tell NASM to set label offsets at 0x7c00, which is where the BIOS loads.
 [org 0x7C00]
-  xor ax, ax                             ; Set the AX register to 0.
-  mov ds, ax                             ; Set the DS register to 0.
-  mov ss, ax                             ; Set the SS register to 0.
-  mov sp, 0x7c00                         ; Set the stack pointer to 0x7c00.
-
   jmp main
 
 main:
+  xor ax, ax                           ; Set the AX register to 0.
+  mov ds, ax                           ; Set the DS register to 0.
+  mov ss, ax                           ; Set the SS register to 0.
+  mov sp, 0x7c00                       ; Set the stack pointer to 0x7c00.
 
   mov si, msg                          ; Load the msg offset into the Source Index register.
   cld                                  ; Clear the direction flag, so we're sure that operations go forward.
