@@ -1,12 +1,15 @@
 ; vim:ft=nasm expandtab shiftwidth=2
 
+; Tell NASM to set label offsets at 0x7c00, which is where the BIOS loads.
+[org 0x7C00]
+  xor ax, ax                             ; Set the AX register to 0.
+  mov ds, ax                             ; Set the DS register to 0.
+  mov ss, ax                             ; Set the SS register to 0.
+  mov sp, 0x7c00                         ; Set the stack pointer to 0x7c00.
+
   jmp main
 
 main:
-  ; The BIOS loads us at that address 0000:7c00 in real mode.
-  ; We need to set DS to 0x07c0 so that DS:0 is 0x7c00.
-  mov ax, 0x07c0
-  mov ds, ax
 
   mov si, msg                          ; Load the msg offset into the Source Index register.
   cld                                  ; Clear the direction flag, so we're sure that operations go forward.
