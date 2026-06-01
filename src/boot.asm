@@ -16,25 +16,34 @@ main:
   mov al, 0x03
   int 0x10
 
-  mov si, msg                          ; Load the msg offset into the Source Index register.
-  cld                                  ; Clear the direction flag, so we're sure that operations go forward.
+  ; Disable cursor blinking.
+  mov ch, 32
+  mov ah, 1
+  int 0x10
 
+  ; Load `msg` as the string to print.
+  mov si, msg
+  cld
+
+; Print `msg` to the screen.
 ch_loop:
-  lodsb                                ; Load the current byte at DS:SI into AL and increment the SI.
-  or al, al                            ; Check if AL is zero.
-  jz hang                              ; If AL is zero, jump to the "hang" label.
-  mov ah, 0x0E                         ; Load function code 14 (write character) into the register.
-  mov bh, 0                            ; Set the video page to 0 for the BIOS interrupt.
-  int 0x10                             ; Call the BIOS video interrupt.
-  jmp ch_loop                          ; Jump to the next iteration of the loop.
+  lodsb
+  or al, al
+  jz hang
+  mov ah, 0x0E
+  mov bh, 0
+  int 0x10
+  jmp ch_loop
 
 msg:
-  db "Hello World", 13, 10, 0          ; Define a message string.
+  db "Hello World", 13, 10, 0
 
+; Infinite loop to prevent rubbish bytes from being executed.
 hang:
-  jmp hang                             ; Infinite loop to prevent rubbish bytes from being executed.
+  jmp hang
 
-times 510-($-$$) db 0                  ; Pad any remaining space with zeroes.
+; Pad any remaining space with zeroes.
+times 510-($-$$) db 0
 
 ; Write the boot signature.
 db 0x55
