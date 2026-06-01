@@ -5,10 +5,16 @@
   jmp main
 
 main:
-  xor ax, ax                           ; Set the AX register to 0.
-  mov ds, ax                           ; Set the DS register to 0.
-  mov ss, ax                           ; Set the SS register to 0.
-  mov sp, 0x7c00                       ; Set the stack pointer to 0x7c00.
+  ; Set up the registers and stack pointer.
+  xor ax, ax
+  mov ds, ax
+  mov ss, ax
+  mov sp, 0x7c00
+
+  ; Clear the screen.
+  mov ah, 0x00
+  mov al, 0x03
+  int 0x10
 
   mov si, msg                          ; Load the msg offset into the Source Index register.
   cld                                  ; Clear the direction flag, so we're sure that operations go forward.
